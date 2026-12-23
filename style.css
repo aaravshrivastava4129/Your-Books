@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-image: url('assets/bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  font-family: "Gochi Hand", cursive;
+  color: #000000;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow-x: hidden;
+}
+
+.notebook-spread {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.left-page,
+.right-page {
+  flex: 1 1 min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.flag {
+  width: clamp(260px, 38vw, 450px);
+  max-width: none;
+  height: auto;
+  display: block;
+  transition: transform 0.2s ease;
+  margin-left: -200px;
+  margin-top: -35px;
+}
+
+.flag:hover {
+  transform: rotate(-3deg) scale(1.03);
+}
+
+.slack-redirect {
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  color:#000000;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: 1px;
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+}
+
+.description {
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  line-height: 1.45;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 500px;
+}
+
+.scroll {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.scroll-dino {
+  width: clamp(130px, 20vw, 250px);
+  max-width: 45%;
+  height: auto;
+}
+
+.scroll-text {
+  font-family: 'Gochi Hand', cursive;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  line-height: 1.4;
+  transform: rotate(-4deg);
+}
+
+.right-page {
+  align-items: center;
+  text-align: center;
+}
+
+.hero-graphic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.dino-logo {
+  width: clamp(260px, 45vw, 550px);
+  max-width: 100%;
+  height: auto;
+  margin-right: -140px;
+}
+
+.signup-form {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 440px;
+  border: 3px solid #000000;
+  border-radius: 999px;
+  padding: 0.35rem 0.4rem 0.35rem 1.2rem;
+  margin-left: 150px;
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.signup-form:hover {
+  transform: scale(1.06);
+}
+
+
+.signup-form input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: "Gochi Hand", cursive;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  color: #000000;
+  min-width: 0;
+}
+
+.signup-form button {
+  background-color: #000000;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.45rem 1.4rem;
+  font-family: "Gochi Hand", cursive;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.signup-form button:hover {
+  background-color: #ffffff;
+  color: #000000;
+  transform: scale(1.04);
+}
+
+
+@media (max-width: 1024px) {
+  .flag {
+    margin-left: -2rem;
+    margin-top: -1rem;
+  }
+
+  .dino-logo {
+    margin-right: 0;
+  }
+
+  .signup-form {
+    margin-left: 0;
+  }
+}
+
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+    align-items: flex-start;
+  }
+
+  .notebook-spread {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .left-page,
+  .right-page {
+    width: 100%;
+  }
+
+  .flag {
+    margin-left: -1rem;
+    margin-top: 0;
+    width: clamp(180px, 55vw, 260px);
+  }
+
+  .scroll {
+    gap: 0.8rem;
+  }
+
+  .dino-logo {
+    width: min(85vw, 380px);
+  }
+
+  .signup-form {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .scroll {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .scroll-dino {
+    max-width: 150px;
+  }
+
+  .signup-form {
+    padding-left: 0.9rem;
+  }
+
+  .signup-form button {
+    padding: 0.4rem 1rem;
+  }
+}
